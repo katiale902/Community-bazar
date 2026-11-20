@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="920" viewBox="0 0 1280 920" role="img" aria-labelledby="title description">
+  <title id="title">Community Bazar LocalLink visual MVP</title>
+  <desc id="description">An illustrative LocalLink mobile home screen with a community greeting, a post request button, category shortcuts, and a sample nearby request.</desc>
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8f7ff"/>
+      <stop offset="1" stop-color="#eeedff"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#25205c" flood-opacity=".15"/>
+    </filter>
+    <clipPath id="screen">
+      <rect x="94" y="71" width="408" height="774" rx="37"/>
+    </clipPath>
+  </defs>
+  <rect width="1280" height="920" rx="32" fill="url(#canvas)"/>
+  <circle cx="1160" cy="96" r="118" fill="#ddd9ff" opacity=".55"/>
+  <circle cx="743" cy="816" r="130" fill="#fff" opacity=".48"/>
+
+  <g filter="url(#shadow)">
+    <rect x="82" y="59" width="432" height="798" rx="49" fill="#20202a"/>
+    <rect x="94" y="71" width="408" height="774" rx="37" fill="#fff"/>
+  </g>
+  <g clip-path="url(#screen)" font-family="Arial, Helvetica, sans-serif">
+    <rect x="94" y="71" width="408" height="774" fill="#fff"/>
+    <text x="116" y="103" font-size="12" font-weight="700" fill="#20202a">9:41</text>
+    <rect x="242" y="78" width="111" height="20" rx="10" fill="#20202a"/>
+    <path d="M451 92h3v7h-3zm5-3h3v10h-3zm5-3h3v13h-3z" fill="#20202a"/>
+    <rect x="472" y="88" width="15" height="10" rx="2" fill="none" stroke="#20202a" stroke-width="1.5"/>
+    <rect x="474" y="90" width="10" height="6" rx="1" fill="#20202a"/>
+
+    <text x="118" y="153" font-size="27" font-weight="700" fill="#20202a">Local<tspan fill="#5146d8">Link.</tspan></text>
+    <text x="118" y="174" font-size="12" fill="#777783">Your community, connected.</text>
+    <circle cx="464" cy="146" r="18" fill="#f7f7fa"/>
+    <path d="M459 149h10l-1-3v-4a4 4 0 0 0-8 0v4zM462 151a2 2 0 0 0 4 0" fill="none" stroke="#20202a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M124 197c-4-4-4-11 0-14 3-3 9-3 12 0 4 3 4 10 0 14l-6 7z" fill="#5146d8"/>
+    <circle cx="130" cy="189" r="2.5" fill="#fff"/>
+    <text x="145" y="198" font-size="12" font-weight="700" fill="#20202a">Lynn Haven, Florida</text>
+
+    <rect x="114" y="219" width="368" height="157" rx="20" fill="#eeedff"/>
+    <circle cx="450" cy="243" r="35" fill="#ddd9ff" opacity=".8"/>
+    <circle cx="425" cy="266" r="16" fill="#fff" opacity=".45"/>
+    <text x="133" y="252" font-size="22" font-weight="700" fill="#20202a">What do you need</text>
+    <text x="133" y="279" font-size="22" font-weight="700" fill="#20202a">help with today?</text>
+    <text x="133" y="300" font-size="11" fill="#777783">Ask your community. Find local solutions.</text>
+    <rect x="133" y="317" width="142" height="40" rx="11" fill="#5146d8"/>
+    <circle cx="152" cy="337" r="8" fill="none" stroke="#fff" stroke-width="1.5"/>
+    <path d="M152 333v8m-4-4h8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="168" y="341" font-size="11" font-weight="700" fill="#fff">Post a Request</text>
+
+    <rect x="114" y="390" width="368" height="44" rx="12" fill="#f7f7fa"/>
+    <circle cx="135" cy="411" r="7" fill="none" stroke="#777783" stroke-width="1.7"/>
+    <path d="M140 416l5 5" stroke="#777783" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="157" y="416" font-size="11" fill="#777783">Search requests, services, and more...</text>
+    <text x="116" y="469" font-size="16" font-weight="700" fill="#20202a">Browse Categories</text>
+    <text x="444" y="469" font-size="11" font-weight="700" fill="#5146d8">See all</text>
+
+    <g fill="#eeedff">
+      <rect x="118" y="483" width="51" height="51" rx="15"/>
+      <rect x="181" y="483" width="51" height="51" rx="15"/>
+      <rect x="244" y="483" width="51" height="51" rx="15"/>
+      <rect x="307" y="483" width="51" height="51" rx="15"/>
+      <rect x="370" y="483" width="51" height="51" rx="15"/>
+      <rect x="433" y="483" width="51" height="51" rx="15"/>
+    </g>
+    <g fill="none" stroke="#5146d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M133 507l10-8 10 8m-17-2v12h14v-12m-9 12v-6h5v6"/>
+      <circle cx="200" cy="504" r="2"/><circle cx="207" cy="501" r="2"/><circle cx="214" cy="504" r="2"/><path d="M201 515c0-4 3-7 6-7s6 3 6 7c-2 2-4 0-6 0s-4 2-6 0z"/>
+      <path d="M258 500l7 7-3 3-7-7m8 7l-4 8m10-16l7 7-4 4-7-7"/>
+      <path d="M320 506h25l-2 13h-21zm6 0c0-7 13-7 13 0"/>
+      <path d="M382 499h20v19h-20zm10 0v19m-8-15h6m4 0h6"/>
+      <rect x="447" y="500" width="7" height="7" rx="1"/><rect x="460" y="500" width="7" height="7" rx="1"/><rect x="447" y="513" width="7" height="7" rx="1"/><rect x="460" y="513" width="7" height="7" rx="1"/>
+    </g>
+    <g font-size="10" fill="#20202a" text-anchor="middle">
+      <text x="143" y="551">Home</text><text x="206" y="551">Pets</text><text x="269" y="551">Repairs</text>
+      <text x="332" y="551">Shopping</text><text x="395" y="551">Lessons</text><text x="458" y="551">Other</text>
+    </g>
+    <text x="116" y="587" font-size="16" font-weight="700" fill="#20202a">Nearby Requests</text>
+    <text x="437" y="587" font-size="11" font-weight="700" fill="#5146d8">View all</text>
+    <rect x="114" y="601" width="368" height="162" rx="17" fill="#fff" stroke="#ececf1" stroke-width="1.5"/>
+    <rect x="130" y="616" width="102" height="21" rx="10" fill="#eeedff"/>
+    <text x="141" y="630" font-size="10" font-weight="700" fill="#5146d8">Home Services</text>
+    <text x="400" y="630" font-size="10" fill="#777783">2 hours ago</text>
+    <text x="130" y="658" font-size="16" font-weight="700" fill="#20202a">Looking for lawn care</text>
+    <text x="130" y="679" font-size="11" fill="#777783">Need someone to mow my lawn this weekend.</text>
+    <text x="130" y="704" font-size="11" fill="#777783">Lynn Haven</text>
+    <text x="433" y="704" font-size="12" font-weight="700" text-anchor="end" fill="#20202a">$30–$50</text>
+    <path d="M130 719h336" stroke="#ececf1"/>
+    <circle cx="135" cy="740" r="3" fill="#269b68"/>
+    <text x="145" y="743" font-size="10" font-weight="700" fill="#269b68">Open Request</text>
+    <text x="393" y="743" font-size="10" font-weight="700" fill="#5146d8">View Details →</text>
+
+    <rect x="94" y="779" width="408" height="66" fill="#fff"/>
+    <path d="M94 779h408" stroke="#eeeeF2"/>
+    <g font-size="10" text-anchor="middle">
+      <text x="137" y="807" font-size="17" fill="#5146d8">⌂</text><text x="137" y="825" font-weight="700" fill="#5146d8">Home</text>
+      <text x="217" y="807" font-size="17" fill="#92929b">⌕</text><text x="217" y="825" fill="#92929b">Explore</text>
+      <text x="298" y="807" font-size="20" fill="#92929b">⊕</text><text x="298" y="825" fill="#92929b">Post</text>
+      <text x="379" y="807" font-size="16" fill="#92929b">✉</text><text x="379" y="825" fill="#92929b">Messages</text>
+      <text x="459" y="807" font-size="17" fill="#92929b">○</text><text x="459" y="825" fill="#92929b">Profile</text>
+    </g>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="603" y="116" width="188" height="31" rx="15" fill="#e1defe"/>
+    <text x="621" y="136" font-size="12" font-weight="700" letter-spacing="1.2" fill="#5146d8">COMMUNITY BAZAR</text>
+    <text x="602" y="203" font-size="43" font-weight="700" fill="#20202a">Your community,</text>
+    <text x="602" y="253" font-size="43" font-weight="700" fill="#5146d8">connected.</text>
+    <text x="604" y="291" font-size="17" fill="#777783">A little help can be right around the corner.</text>
+
+    <g>
+      <rect x="602" y="347" width="558" height="106" rx="20" fill="#fff"/>
+      <circle cx="652" cy="400" r="25" fill="#eeedff"/>
+      <path d="M652 389v22m-11-11h22" stroke="#5146d8" stroke-width="2.4" stroke-linecap="round"/>
+      <text x="696" y="392" font-size="17" font-weight="700" fill="#20202a">Share what you need</text>
+      <text x="696" y="417" font-size="14" fill="#777783">A simple request can start a local connection.</text>
+
+      <rect x="602" y="469" width="558" height="106" rx="20" fill="#fff"/>
+      <circle cx="652" cy="522" r="25" fill="#eeedff"/>
+      <circle cx="648" cy="518" r="7" fill="none" stroke="#5146d8" stroke-width="2.3"/>
+      <path d="M653 523l7 7" stroke="#5146d8" stroke-width="2.3" stroke-linecap="round"/>
+      <text x="696" y="514" font-size="17" font-weight="700" fill="#20202a">Explore nearby requests</text>
+      <text x="696" y="539" font-size="14" fill="#777783">Browse sample community needs by category.</text>
+
+      <rect x="602" y="591" width="558" height="106" rx="20" fill="#fff"/>
+      <circle cx="652" cy="644" r="25" fill="#eeedff"/>
+      <path d="M639 639h26v15h-15l-6 5v-5h-5z" fill="none" stroke="#5146d8" stroke-width="2.2" stroke-linejoin="round"/>
+      <text x="696" y="636" font-size="17" font-weight="700" fill="#20202a">Find your community</text>
+      <text x="696" y="661" font-size="14" fill="#777783">A welcoming space for people and local businesses.</text>
+    </g>
+    <text x="603" y="761" font-size="13" fill="#777783">Illustrative concept · sample data · not a simulator screenshot</text>
+    <text x="603" y="791" font-size="13" fill="#777783">Requests, messages, and accounts are not connected to a backend.</text>
+    <path d="M604 817h136" stroke="#c7c1fa" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
