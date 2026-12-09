@@ -1,11 +1,8 @@
 # Community-bazar
 A community request board — People post things they need, and local businesses or individuals can fulfill those requests.
 
-## Visual MVP
-
 ![Illustrative LocalLink home screen with community requests, categories, and a post request button](docs/images/community-dashboard-mvp.svg)
 
-*Concept mockup using sample data, not a simulator screenshot. The app is a prototype and is not connected to a backend.*
 
 ## LocalLink prototype
 
