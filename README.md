@@ -1,5 +1,5 @@
 # Community-bazar
-A community request board — People post things they need, and local businesses or individuals can fulfill those requests.
+A community request board. People post things they need, and local businesses or individuals can fulfill those requests.
 
 ![Illustrative LocalLink home screen with community requests, categories, and a post request button](docs/images/community-dashboard-mvp.svg)
 
