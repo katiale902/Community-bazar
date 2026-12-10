@@ -3,6 +3,7 @@ import { View, Text, ScrollView, StyleSheet, Alert } from "react-native";
 import { useState } from "react";
 import { TouchableOpacity } from "react-native";
 import Colors from "../constants/Colors";
+import PreviewBanner from "../components/PreviewBanner";
 
 const initialUsers = [
   { id: "1", name: "Example User", username: "@exampleuser" },
@@ -24,6 +25,7 @@ export default function BlockedScreen() {
 
   return (
     <ScrollView style={styles.container}>
+      <PreviewBanner />
       <Text style={styles.heading}>Blocked Users</Text>
       <Text style={styles.subtitle}>
         Manage accounts you have chosen to block.
