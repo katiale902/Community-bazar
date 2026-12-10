@@ -8,6 +8,7 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Colors from "../../constants/Colors";
+import PreviewBanner from "../../components/PreviewBanner";
 
 const conversations = [
   {
@@ -39,6 +40,7 @@ const conversations = [
 export default function MessagesScreen() {
   return (
     <View style={styles.container}>
+      <PreviewBanner />
       <Text style={styles.heading}>Messages</Text>
       <Text style={styles.subtitle}>
         Connect with your community.

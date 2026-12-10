@@ -3,6 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from "react-nati
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import Colors from "../constants/Colors";
+import PreviewBanner from "../components/PreviewBanner";
 
 const settings = [
   { title: "Get Verified", icon: "shield-checkmark-outline" as const, route: "/verification" as const },
@@ -17,6 +18,7 @@ export default function SettingsScreen() {
 
   return (
     <ScrollView style={styles.container}>
+      <PreviewBanner />
       <Text style={styles.heading}>Settings</Text>
       <Text style={styles.subtitle}>Manage your LocalLink experience.</Text>
 

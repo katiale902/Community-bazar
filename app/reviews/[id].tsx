@@ -12,6 +12,7 @@ import {
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import Colors from "../../constants/Colors";
+import PreviewBanner from "../../components/PreviewBanner";
 
 export default function ReviewsScreen() {
   const router = useRouter();
@@ -34,6 +35,7 @@ export default function ReviewsScreen() {
 
   return (
     <ScrollView style={styles.container}>
+      <PreviewBanner />
       <Text style={styles.heading}>Leave a Review</Text>
       <Text style={styles.subtitle}>
         Share your experience with the LocalLink community.

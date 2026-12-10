@@ -5,6 +5,7 @@ import RequestCard, { Request } from "../components/RequestCard";
 import Colors from "../constants/Colors";
 import { TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import PreviewBanner from "../components/PreviewBanner";
 
 const savedRequests: Request[] = [
   {
@@ -32,6 +33,7 @@ export default function SavedScreen() {
 
   return (
     <ScrollView style={styles.container}>
+      <PreviewBanner />
       <TouchableOpacity onPress={() => router.back()}>
         <Ionicons name="arrow-back" size={24} color={Colors.text} />
       </TouchableOpacity>

@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Colors from "../../constants/Colors";
+import PreviewBanner from "../../components/PreviewBanner";
 
 export default function RequestDetailsScreen() {
   const router = useRouter();
@@ -17,6 +18,7 @@ export default function RequestDetailsScreen() {
 
   return (
     <ScrollView style={styles.container}>
+      <PreviewBanner />
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()}>
           <Ionicons name="arrow-back" size={25} color={Colors.text} />

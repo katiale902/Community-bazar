@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Colors from "../constants/Colors";
+import PreviewBanner from "../components/PreviewBanner";
 
 export default function VerificationScreen() {
   const [selected, setSelected] = useState("identity");
@@ -37,6 +38,7 @@ export default function VerificationScreen() {
 
   return (
     <ScrollView style={styles.container}>
+      <PreviewBanner />
       <Text style={styles.heading}>Get Verified</Text>
       <Text style={styles.subtitle}>
         Build trust and confidence in your LocalLink community.

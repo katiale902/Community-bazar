@@ -16,4 +16,6 @@ Status: draft, not deployable. Preserve current branding and identifiers pending
 No payments, subscriptions or identity documents in v1. No deployment or merge without owner review.
 
 ## Current implementation
-Initial request validation helper only; not yet wired to screens. No database provisioned or migrations applied. No tests executed. Existing prototype remains unchanged.
+- Done: Expo SDK 58 with committed lockfile; Supabase client with secure session storage; email sign-up, confirmation, sign-in, reset email and sign-out; profile creation; posting requests and the Home feed, with client validation matching database constraints.
+- Migrations tested on Postgres 16 with stubbed Supabase auth (own writes allowed; forged authors, other users' rows, anonymous sessions and the anon role refused). Not yet applied to a hosted Supabase project.
+- Not started: offers, conversations, messages, reports, blocks, moderation, account deletion, in-app password-reset screen, automated tests, device builds. Those screens are labelled "Preview".

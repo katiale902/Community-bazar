@@ -4,6 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { TouchableOpacity } from "react-native";
 import Colors from "../constants/Colors";
+import PreviewBanner from "../components/PreviewBanner";
 
 const notifications = [
   {
@@ -34,6 +35,7 @@ export default function NotificationsScreen() {
 
   return (
     <ScrollView style={styles.container}>
+      <PreviewBanner />
       <TouchableOpacity onPress={() => router.back()}>
         <Ionicons name="arrow-back" size={24} color={Colors.text} />
       </TouchableOpacity>
