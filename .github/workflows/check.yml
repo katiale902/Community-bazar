@@ -4,12 +4,25 @@ name: LocalLink Project Check
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - ".github/ISSUE_TEMPLATE/**"
+      - "**.md"
   pull_request:
     branches: [main]
+    # Skip the check when a PR only changes docs or issue templates.
+    paths-ignore:
+      - ".github/ISSUE_TEMPLATE/**"
+      - "**.md"
+
+# Cancel an older run on the same branch when a newer commit arrives.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Get repository
