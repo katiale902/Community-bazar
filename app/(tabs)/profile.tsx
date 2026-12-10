@@ -10,6 +10,7 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import Colors from "../../constants/Colors";
+import { useAuth } from "../../lib/auth";
 
 const menuItems = [
   { title: "Edit Profile", icon: "person-outline" as const },
@@ -22,6 +23,7 @@ const menuItems = [
 ];
 export default function ProfileScreen() {
   const router = useRouter();
+  const { profile, session, signOut } = useAuth();
 
   return (
     <ScrollView style={styles.container}>
@@ -32,8 +34,8 @@ export default function ProfileScreen() {
           <Ionicons name="person" size={38} color={Colors.primary} />
         </View>
 
-        <Text style={styles.name}>Your Name</Text>
-        <Text style={styles.member}>Community Member</Text>
+        <Text style={styles.name}>{profile?.display_name ?? "Your Name"}</Text>
+        <Text style={styles.member}>{session?.user.email ?? "Community Member"}</Text>
 
         <Text style={styles.location}>
           <Ionicons name="location-outline" size={13} />
@@ -89,6 +91,13 @@ export default function ProfileScreen() {
           <Ionicons name="chevron-forward" size={18} color="#999" />
         </TouchableOpacity>
       ))}
+
+      <TouchableOpacity style={styles.menuItem} onPress={signOut} accessibilityRole="button">
+        <View style={styles.menuIcon}>
+          <Ionicons name="log-out-outline" size={20} color={Colors.primary} />
+        </View>
+        <Text style={styles.menuText}>Sign out</Text>
+      </TouchableOpacity>
 
       <Text style={styles.version}>LocalLink Version 1.0.0</Text>
       <View style={{ height: 35 }} />
