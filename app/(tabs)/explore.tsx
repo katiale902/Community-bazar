@@ -17,7 +17,7 @@ const requests: Request[] = [
     title: "Looking for lawn care",
     description: "Need someone to mow my lawn this weekend.",
     category: "Home Services",
-    location: "Lynn Haven",
+    location: "Chicago, IL",
     budget: "$30–$50",
     posted: "2 hours ago",
   },

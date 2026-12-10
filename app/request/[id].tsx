@@ -37,7 +37,7 @@ export default function RequestDetailsScreen() {
 
       <View style={styles.location}>
         <Ionicons name="location-outline" size={17} color={Colors.secondaryText} />
-        <Text style={styles.locationText}>Lynn Haven, Florida</Text>
+        <Text style={styles.locationText}>Chicago, IL</Text>
       </View>
 
       <View style={styles.status}>

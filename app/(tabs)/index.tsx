@@ -18,7 +18,7 @@ const requests: Request[] = [
     title: "Looking for lawn care",
     description: "Need someone to mow my lawn this weekend.",
     category: "Home Services",
-    location: "Lynn Haven",
+    location: "Chicago, IL",
     budget: "$30–$50",
     posted: "2 hours ago",
   },
@@ -69,7 +69,7 @@ export default function HomeScreen() {
 
       <View style={styles.location}>
         <Ionicons name="location" size={16} color={Colors.primary} />
-        <Text style={styles.locationText}>Lynn Haven, Florida</Text>
+        <Text style={styles.locationText}>Chicago, IL</Text>
         <Ionicons name="chevron-down" size={15} color={Colors.secondaryText} />
       </View>
 
