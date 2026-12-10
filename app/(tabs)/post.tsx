@@ -10,7 +10,10 @@ import {
   Alert,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import Colors from "../../constants/Colors";
+import { validateRequest, type RequestType } from "../../lib/requestValidation";
+import { createRequest } from "../../lib/requests";
 
 const categories = [
   "Home Services",
@@ -29,23 +32,35 @@ export default function PostScreen() {
   const [category, setCategory] = useState("Home Services");
   const [location, setLocation] = useState("");
   const [budget, setBudget] = useState("");
-  const [requestType, setRequestType] = useState("Paid");
+  const [requestType, setRequestType] = useState<RequestType>("paid");
+  const [publishing, setPublishing] = useState(false);
+  const router = useRouter();
 
-  const publishRequest = () => {
-    if (!title.trim() || !description.trim() || !location.trim()) {
-      Alert.alert("Missing information", "Please complete the title, description, and location.");
+  const publishRequest = async () => {
+    let request;
+    try {
+      request = validateRequest({ title, description, category, location, budget, requestType });
+    } catch (err) {
+      Alert.alert("Check your request", (err as Error).message);
       return;
     }
 
-    Alert.alert(
-      "Request created!",
-      "Your request form is working. Database publishing will be connected next."
-    );
+    setPublishing(true);
+    try {
+      await createRequest(request);
+    } catch (err) {
+      Alert.alert("Couldn't publish", (err as Error).message);
+      setPublishing(false);
+      return;
+    }
+    setPublishing(false);
 
     setTitle("");
     setDescription("");
     setLocation("");
     setBudget("");
+    setRequestType("paid");
+    router.navigate("/");
   };
 
   return (
@@ -105,7 +120,7 @@ export default function PostScreen() {
 
       <Text style={styles.label}>Request type</Text>
       <View style={styles.typeRow}>
-        {["Free", "Paid", "Recommendation"].map((item) => (
+        {(["free", "paid", "recommendation"] as const).map((item) => (
           <TouchableOpacity
             key={item}
             onPress={() => setRequestType(item)}
@@ -118,7 +133,7 @@ export default function PostScreen() {
               styles.categoryText,
               requestType === item && styles.selectedCategoryText,
             ]}>
-              {item}
+              {item[0].toUpperCase() + item.slice(1)}
             </Text>
           </TouchableOpacity>
         ))}
@@ -145,8 +160,13 @@ export default function PostScreen() {
         <Text style={styles.photoText}>Add Photos (Coming Soon)</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.publishButton} onPress={publishRequest}>
-        <Text style={styles.publishText}>Publish Request</Text>
+      <TouchableOpacity
+        style={[styles.publishButton, publishing && { opacity: 0.6 }]}
+        onPress={publishRequest}
+        disabled={publishing}
+        accessibilityRole="button"
+      >
+        <Text style={styles.publishText}>{publishing ? "Publishing…" : "Publish Request"}</Text>
         <Ionicons name="arrow-forward" size={19} color="white" />
       </TouchableOpacity>
 

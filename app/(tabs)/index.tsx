@@ -1,5 +1,8 @@
 
+import { useCallback, useState } from "react";
 import {
+  ActivityIndicator,
+  RefreshControl,
   View,
   Text,
   ScrollView,
@@ -8,39 +11,10 @@ import {
   TouchableOpacity,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import RequestCard, { Request } from "../../components/RequestCard";
 import Colors from "../../constants/Colors";
-
-const requests: Request[] = [
-  {
-    id: "1",
-    title: "Looking for lawn care",
-    description: "Need someone to mow my lawn this weekend.",
-    category: "Home Services",
-    location: "Chicago, IL",
-    budget: "$30–$50",
-    posted: "2 hours ago",
-  },
-  {
-    id: "2",
-    title: "Need a dog sitter",
-    description: "Looking for someone to watch my dog Saturday.",
-    category: "Pets",
-    location: "Panama City",
-    budget: "$40",
-    posted: "4 hours ago",
-  },
-  {
-    id: "3",
-    title: "Looking for a photographer",
-    description: "Need someone for family pictures.",
-    category: "Photography",
-    location: "Panama City Beach",
-    budget: "Flexible",
-    posted: "Yesterday",
-  },
-];
+import { fetchOpenRequests } from "../../lib/requests";
 
 const categories = [
   { name: "Home", icon: "home-outline" as const },
@@ -53,9 +27,43 @@ const categories = [
 
 export default function HomeScreen() {
   const router = useRouter();
+  const [requests, setRequests] = useState<Request[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    try {
+      setRequests(await fetchOpenRequests());
+      setError(null);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  // Reload whenever the tab comes back into view, e.g. after posting.
+  useFocusEffect(
+    useCallback(() => {
+      load();
+    }, [load])
+  );
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    await load();
+    setRefreshing(false);
+  };
 
   return (
-    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+    <ScrollView
+      style={styles.container}
+      showsVerticalScrollIndicator={false}
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} />
+      }
+    >
       <View style={styles.header}>
         <View>
           <Text style={styles.logo}>Local<Text style={styles.logoAccent}>Link.</Text></Text>
@@ -129,9 +137,24 @@ export default function HomeScreen() {
         </TouchableOpacity>
       </View>
 
-      {requests.map((request) => (
-        <RequestCard key={request.id} request={request} />
-      ))}
+      {loading ? (
+        <ActivityIndicator color={Colors.primary} style={{ marginVertical: 30 }} />
+      ) : error ? (
+        <View style={styles.emptyState}>
+          <Text style={styles.emptyTitle}>Couldn't load requests</Text>
+          <Text style={styles.emptyText}>{error}</Text>
+          <TouchableOpacity onPress={load}>
+            <Text style={styles.seeAll}>Try again</Text>
+          </TouchableOpacity>
+        </View>
+      ) : requests.length === 0 ? (
+        <View style={styles.emptyState}>
+          <Text style={styles.emptyTitle}>No requests yet</Text>
+          <Text style={styles.emptyText}>Be the first to ask your community for help.</Text>
+        </View>
+      ) : (
+        requests.map((request) => <RequestCard key={request.id} request={request} />)
+      )}
 
       <View style={{ height: 30 }} />
     </ScrollView>
@@ -139,6 +162,23 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
+  emptyState: {
+    alignItems: "center",
+    gap: 6,
+    padding: 24,
+    borderRadius: 16,
+    backgroundColor: Colors.surface,
+  },
+  emptyTitle: {
+    fontSize: 15,
+    fontWeight: "700",
+    color: Colors.text,
+  },
+  emptyText: {
+    fontSize: 13,
+    color: Colors.secondaryText,
+    textAlign: "center",
+  },
   container: {
     flex: 1,
     backgroundColor: Colors.background,
