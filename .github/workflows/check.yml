@@ -6,6 +6,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+    # Skip the check when a PR only changes docs or issue templates.
+    paths-ignore:
+      - ".github/ISSUE_TEMPLATE/**"
+      - "**.md"
 
 jobs:
   check:
