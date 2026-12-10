@@ -10,6 +10,7 @@ import {
   Alert,
 } from "react-native";
 import Colors from "../constants/Colors";
+import PreviewBanner from "../components/PreviewBanner";
 
 const reasons = [
   "Spam or misleading content",
@@ -41,6 +42,7 @@ export default function ReportScreen() {
 
   return (
     <ScrollView style={styles.container}>
+      <PreviewBanner />
       <Text style={styles.heading}>Report an Issue</Text>
       <Text style={styles.subtitle}>
         Help us keep LocalLink safe and welcoming.

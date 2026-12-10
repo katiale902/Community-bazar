@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import { useRouter } from "expo-router";
 import Colors from "../../constants/Colors";
+import PreviewBanner from "../../components/PreviewBanner";
 
 export default function EditBusinessScreen() {
   const router = useRouter();
@@ -35,6 +36,7 @@ export default function EditBusinessScreen() {
 
   return (
     <ScrollView style={styles.container}>
+      <PreviewBanner />
       <Text style={styles.heading}>Edit Business</Text>
       <Text style={styles.subtitle}>Tell your community about your business.</Text>
 

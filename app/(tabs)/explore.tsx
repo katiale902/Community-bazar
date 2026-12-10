@@ -10,6 +10,7 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import RequestCard, { Request } from "../../components/RequestCard";
 import Colors from "../../constants/Colors";
+import PreviewBanner from "../../components/PreviewBanner";
 
 const requests: Request[] = [
   {
@@ -52,6 +53,7 @@ export default function ExploreScreen() {
 
   return (
     <View style={styles.container}>
+      <PreviewBanner />
       <Text style={styles.heading}>Explore</Text>
       <Text style={styles.subtitle}>
         Discover what your community needs.

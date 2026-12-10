@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import Colors from "../../constants/Colors";
+import PreviewBanner from "../../components/PreviewBanner";
 
 export default function OfferScreen() {
   const router = useRouter();
@@ -35,6 +36,7 @@ export default function OfferScreen() {
 
   return (
     <ScrollView style={styles.container}>
+      <PreviewBanner />
       <Text style={styles.heading}>Make an Offer</Text>
       <Text style={styles.subtitle}>
         Introduce yourself and explain how you can help.
