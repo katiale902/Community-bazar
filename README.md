@@ -92,3 +92,7 @@ Please keep issue reports free of personal information, credentials and sensitiv
 ## License
 
 [MIT](LICENSE). Feel free to build on the code, subject to the license terms.
+
+## Design standard
+
+See [DESIGN.md](DESIGN.md) for the project-specific visual contract and [portfolio UI/UX workflow](.agents/skills/portfolio-ui-ux/SKILL.md) for interface changes and review.
