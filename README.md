@@ -6,6 +6,10 @@ Community Bazar is a mobile request board where neighbors can ask for help, find
 
 ![Community Bazar home screen concept](docs/images/community-dashboard-mvp.svg)
 
+**Want to help?** [Try the missing-configuration onboarding screen](https://github.com/katiale902/Community-bazar/issues/10). You can contribute a clear report without connecting a real account.
+
+[More projects by Katia](https://github.com/katiale902)
+
 ## Where it stands
 
 The app runs under the name LocalLink. It's built with React Native, Expo (SDK 58), Expo Router, TypeScript and Supabase.
